@@ -34,7 +34,7 @@ section {
   font-size: 0.875rem;
   max-width: 233px;
   width: 100%;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 /* || LAYOUT */
@@ -46,7 +46,7 @@ section {
 .main {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   height: 379px;
   max-width: 360px;
@@ -65,17 +65,24 @@ section {
 }
 
 .dice-btn {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: transparent;
   color: #4a4e74;
   font-family: Karla, sans-serif;
   font-size: 1.25rem;
   font-weight: bold;
   border-radius: 4px;
-  background-color: #fff;
   box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.15);
   height: 36px;
   width: 36px;
   border: none;
   cursor: pointer;
+}
+
+.dice-btn:hover {
+  transform: translateY(-2px);
 }
 
 .roll-btn {
@@ -87,6 +94,44 @@ section {
   border: none;
   background-color: #5035ff;
   padding: 6px 22px;
-  margin-top: 25px;
   cursor: pointer;
+  margin-top: 20px;
+}
+
+/* || STATUS SECTION */
+.status {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 18px;
+  flex-grow: 3;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e7e7e7;
+  border-radius: 8px;
+  flex: 1;
+  padding: 4px 0;
+}
+
+.label-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.stat-icon {
+  width: 20px;
+}
+.stat-label {
+  color: #4a4e74;
+  font-size: 0.75rem;
+}
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: bold;
 }

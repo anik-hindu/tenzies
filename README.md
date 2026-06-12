@@ -1,16 +1,118 @@
-# React + Vite
+# 🎲 Tenzies
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern implementation of the classic Tenzies dice game built with React.
 
-Currently, two official plugins are available:
+The goal is simple: roll until all dice show the same value. Click individual dice to hold their value between rolls and strategically lock matching numbers until every die matches.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Live Demo
 
-## React Compiler
+You can play the live web application here: [Tenzies Live Demo](http://anik-hindu.github.io/tenzies).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Screenshot
 
-## Expanding the ESLint configuration
+![Tenzies Gameplay](./src/assets/preview.gif)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Features
+
+### Core Gameplay
+
+- Roll 10 dice
+- Hold and release dice by clicking them
+- Randomized dice values on every roll
+- Automatic win detection
+
+### Statistics Tracking
+
+- Roll counter
+- Real-time game timer
+
+### User Experience
+
+- Confetti celebration on win
+- Responsive design
+- Accessible keyboard interactions
+
+## Tech Stack
+
+- React
+- JavaScript (ES6+)
+- CSS3
+- nanoid
+- react-confetti
+
+## How to Play
+
+1. Click **Roll** to generate random dice values.
+2. Click any die to hold its current value.
+3. Continue rolling the remaining dice.
+4. Try to make all dice show the same number.
+5. Win with the fewest rolls and fastest time possible.
+
+## Project Structure
+
+```bash
+src/
+├── components/
+│   ├── Die.jsx
+│   ├── StatsCard.jsx
+│   └── WinModal.jsx
+├── App.jsx
+├── index.css
+└── main.jsx
+```
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/yourusername/tenzies.git
+```
+
+Navigate into the project:
+
+```bash
+cd tenzies
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+## Future Improvements
+
+- Difficulty levels
+- Sound effects
+- Global leaderboard
+- Theme customization
+- Multiplayer mode
+- Game history analytics
+
+## What I Learned
+
+Through this project I practiced:
+
+- React state management
+- Component architecture
+- Event handling
+- Conditional rendering
+- Timer implementation
+- UI design and accessibility principles
+
+## License
+
+This project is open source and available under the MIT License.
+
+## Author
+
+Anik Saha
+
+Frontend Developer focused on building clean, interactive, and user-friendly web applications.

@@ -1,20 +1,32 @@
 import { nanoid } from "nanoid";
 import { useEffect, useRef, useState } from "react";
 import Confetti from "react-confetti";
-import Dice from "./Dice";
+import Card from "./components/Card";
+import Dice from "./components/Dice";
 
 function App() {
   const [dice, setDice] = useState(() => generateAllDices());
+  const [rolls, setRolls] = useState(0);
+  const [time, setTime] = useState(0);
+  const [isRunning, setIsRunning] = useState(false);
 
   const gameWon =
     dice.every((dice) => dice.isHeld) &&
     dice.every((dice, i, arr) => dice.value === arr[0].value);
-  console.log(gameWon);
 
   const newGame = useRef(null);
 
   useEffect(() => {
-    if (gameWon) newGame.current.focus();
+    const interval =
+      isRunning && setInterval(() => setTime((t) => t + 1), 1000);
+    gameWon && clearInterval(interval);
+    return () => clearInterval(interval);
+  }, [isRunning, gameWon]);
+
+  useEffect(() => {
+    if (gameWon) {
+      newGame.current.focus();
+    }
   }, [gameWon]);
 
   function generateAllDices() {
@@ -34,15 +46,20 @@ function App() {
   }
 
   function rollDice() {
-    gameWon
-      ? setDice(() => generateAllDices())
-      : setDice((prevDice) =>
-          prevDice.map((dice) =>
-            dice.isHeld
-              ? dice
-              : { ...dice, value: Math.ceil(Math.random() * 6) },
-          ),
-        );
+    if (gameWon) {
+      setDice(() => generateAllDices());
+      setRolls(0);
+      setIsRunning(false);
+      setTime(0);
+    } else {
+      setDice((prevDice) =>
+        prevDice.map((dice) =>
+          dice.isHeld ? dice : { ...dice, value: Math.ceil(Math.random() * 6) },
+        ),
+      );
+      setRolls((prevRolls) => prevRolls + 1);
+      isRunning === false && setIsRunning((prevVal) => !prevVal);
+    }
   }
 
   const diceElements = dice.map((dice) => (
@@ -63,6 +80,20 @@ function App() {
       <button className="roll-btn" ref={newGame} onClick={rollDice}>
         {gameWon ? "New Game" : "Roll"}
       </button>
+      <section className="status">
+        <Card name="Roll" value={rolls} img="refresh" />
+        <Card
+          name="Timer"
+          value={
+            Math.floor(time / 60)
+              .toString()
+              .padStart(2, "0") +
+            ":" +
+            (time % 60).toString().padStart(2, "0")
+          }
+          img="clock"
+        />
+      </section>
     </main>
   );
 }

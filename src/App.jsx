@@ -37,6 +37,14 @@ function App() {
     }));
   }
 
+  const formatTime = (seconds) => {
+    const mins = Math.floor(time / 60)
+      .toString()
+      .padStart(2, "0");
+    const secs = (time % 60).toString().padStart(2, "0");
+    return `${mins}:${secs}`;
+  };
+
   function hold(id) {
     setDice((prevDice) =>
       prevDice.map((dice) =>
@@ -76,23 +84,15 @@ function App() {
         Roll until all dice are the same. Click each die to freeze it at its
         current value between rolls.
       </p>
-      <section className="dice-container">{diceElements}</section>
+      <section className="dice-container" aria-live="polite">
+        {diceElements}
+      </section>
       <button className="roll-btn" ref={newGame} onClick={rollDice}>
         {gameWon ? "New Game" : "Roll"}
       </button>
       <section className="status">
         <Card name="Roll" value={rolls} img="refresh" />
-        <Card
-          name="Timer"
-          value={
-            Math.floor(time / 60)
-              .toString()
-              .padStart(2, "0") +
-            ":" +
-            (time % 60).toString().padStart(2, "0")
-          }
-          img="clock"
-        />
+        <Card name="Timer" value={formatTime(time)} img="clock" />
       </section>
     </main>
   );

@@ -54,8 +54,7 @@ You can play the live web application here: [Tenzies Live Demo](http://anik-hind
 src/
 ├── components/
 │   ├── Die.jsx
-│   ├── StatsCard.jsx
-│   └── WinModal.jsx
+│   └── Card.jsx
 ├── App.jsx
 ├── index.css
 └── main.jsx
@@ -66,7 +65,7 @@ src/
 Clone the repository:
 
 ```bash
-git clone https://github.com/yourusername/tenzies.git
+git clone https://github.com/anik-hindu/tenzies.git
 ```
 
 Navigate into the project:

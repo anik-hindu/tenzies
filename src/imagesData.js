@@ -5,7 +5,7 @@ import diceSix from "./assets/dice-six-faces-six.png";
 import diceThree from "./assets/dice-six-faces-three.png";
 import diceTwo from "./assets/dice-six-faces-two.png";
 
-export default [
+const images = [
   {
     id: 1,
     url: diceOne,
@@ -31,3 +31,7 @@ export default [
     url: diceSix,
   },
 ];
+
+const imageMap = new Map(images.map((img) => [img.id, img.url]));
+
+export default imageMap;

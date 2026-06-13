@@ -37,7 +37,7 @@ function App() {
     }));
   }
 
-  const formatTime = (seconds) => {
+  const formatTime = (time) => {
     const mins = Math.floor(time / 60)
       .toString()
       .padStart(2, "0");

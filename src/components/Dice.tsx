@@ -1,6 +1,13 @@
-import imageMap from "../imagesData.js";
+import type { JSX } from "react";
+import imageMap from "../imagesData";
 
-function Dice({ value, isHeld, handleClick }) {
+type DiceProps = {
+  value: number;
+  isHeld: boolean;
+  handleClick: () => void;
+};
+
+function Dice({ value, isHeld, handleClick }: DiceProps): JSX.Element {
   const styles = {
     backgroundImage: `url(${imageMap.get(value)})`,
     transition: "filter 0.2s ease",
@@ -9,14 +16,13 @@ function Dice({ value, isHeld, handleClick }) {
       : "none",
   };
 
-  console.log(styles);
   return (
     <button
       aria-label={`Die showing ${value}, ${isHeld ? "held" : "not held"}`}
       style={styles}
       className="dice-btn"
       onClick={handleClick}
-    ></button>
+    />
   );
 }
 

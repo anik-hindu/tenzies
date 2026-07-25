@@ -1,117 +1,105 @@
-# 🎲 Tenzies
+# Tenzies 🎲
 
-A modern implementation of the classic Tenzies dice game built with React.
-
-The goal is simple: roll until all dice show the same value. Click individual dice to hold their value between rolls and strategically lock matching numbers until every die matches.
+A dice game built with React and TypeScript. Roll until all ten dice show the same value, hold the ones you want to keep, roll the rest, and race against the clock.
 
 ## Live Demo
 
-You can play the live web application here: [Tenzies Live Demo](http://anik-hindu.github.io/tenzies).
-
-## Screenshot
+**[👉 Play Tenzies Live](http://anik-hindu.github.io/tenzies)**
 
 ![Tenzies Gameplay](./src/assets/preview.gif)
 
+## How to Play
+
+1. Click **Roll** to generate ten random dice
+2. Click any die to hold its current value
+3. Keep rolling the remaining dice
+4. Get all ten dice to show the same number to win
+5. Try to win in as few rolls and as little time as possible
+
 ## Features
 
-### Core Gameplay
+- 10 dice with visual face images mapped by value
+- Hold and release individual dice between rolls
+- Roll counter and real-time timer
+- Confetti on win with reactive window dimensions
+- Auto-focus the New Game button on win for keyboard accessibility
+- `aria-label` on every die for screen reader support
 
-- Roll 10 dice
-- Hold and release dice by clicking them
-- Randomized dice values on every roll
-- Automatic win detection
+## What I Built and Learned
 
-### Statistics Tracking
+This project was built in two phases — a working React implementation, then a full migration to TypeScript.
 
-- Roll counter
-- Real-time game timer
+**React**
 
-### User Experience
+- `useState` and derived values for game state
+- `useRef` for DOM focus and interval ID management
+- `useEffect` for timer logic and win detection side effects
+- Custom `useWindowSize` hook for reactive confetti dimensions
+- Controlled components and immutable state updates
 
-- Confetti celebration on win
-- Responsive design
-- Accessible keyboard interactions
+**TypeScript**
+
+- Typed props, state, and function signatures across every component
+- `useRef<number>` for interval IDs, `useRef<HTMLButtonElement>` for DOM refs
+- Literal union types for constrained prop values (`"clock" | "refresh"`)
+- `Record<CardProps["img"], string>` with indexed access types
+- `import type` for type-only imports
+- `Map<number, string>` for O(1) dice image lookup
+- Configured `tsconfig.json` for Vite + React with strict mode
+
+**Code Quality**
+
+- Module-level constants for values that don't depend on state or props
+- `window.setInterval` for explicit browser context
+- Self-closing JSX elements where no children are needed
+- Consistent `die` / `dice` naming to avoid variable shadowing
 
 ## Tech Stack
 
-- React
-- JavaScript (ES6+)
-- CSS3
-- nanoid
-- react-confetti
-
-## How to Play
-
-1. Click **Roll** to generate random dice values.
-2. Click any die to hold its current value.
-3. Continue rolling the remaining dice.
-4. Try to make all dice show the same number.
-5. Win with the fewest rolls and fastest time possible.
+- [React](https://react.dev) — UI framework
+- [TypeScript](https://www.typescriptlang.org) — Type safety
+- [Vite](https://vitejs.dev) — Dev server and build tool
+- [nanoid](https://github.com/ai/nanoid) — Unique die IDs
+- [react-confetti](https://github.com/alampros/react-confetti) — Win celebration
+- Vanilla CSS — Styling
 
 ## Project Structure
 
-```bash
+```
 src/
 ├── components/
-│   ├── Die.jsx
-│   └── Card.jsx
-├── App.jsx
-├── index.css
-└── main.jsx
+│   ├── Dice.tsx          ← Individual die with held state and image
+│   └── Card.tsx          ← Roll count and timer display
+├── hooks/
+│   └── useWindowSize.ts  ← Reactive window dimensions for confetti
+├── types/
+│   └── Die.ts            ← Shared Die type
+├── assets/               ← Dice face images
+├── imagesData.ts         ← Map<number, string> of dice images
+├── utils.ts              ← generateAllDices, formatTime
+├── App.tsx               ← Game logic and state
+├── index.css             ← Global styles
+└── main.tsx              ← Entry point
 ```
 
-## Installation
-
-Clone the repository:
+## Quick Start
 
 ```bash
 git clone https://github.com/anik-hindu/tenzies.git
-```
-
-Navigate into the project:
-
-```bash
 cd tenzies
-```
-
-Install dependencies:
-
-```bash
 npm install
-```
-
-Start the development server:
-
-```bash
 npm run dev
 ```
 
-## Future Improvements
+Then open `http://localhost:5173` in your browser.
 
-- Difficulty levels
-- Sound effects
-- Global leaderboard
-- Theme customization
-- Multiplayer mode
-- Game history analytics
+## What's Next
 
-## What I Learned
+- Difficulty levels — easy / hard dice sets
+- Sound effects on hold and win
+- Best score persistence with `localStorage`
+- Theme customisation
 
-Through this project I practiced:
+## Built by Anik Saha
 
-- React state management
-- Component architecture
-- Event handling
-- Conditional rendering
-- Timer implementation
-- UI design and accessibility principles
-
-## License
-
-This project is open source and available under the MIT License.
-
-## Author
-
-Anik Saha
-
-Frontend Developer focused on building clean, interactive, and user-friendly web applications.
+Frontend developer focused on building clean, accessible, and well-typed React applications.
